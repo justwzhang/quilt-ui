@@ -27,7 +27,7 @@ export class QuiltButton {
     const hover = this.disabled() ? "" : this.bgOutlineHoverMap()[this.severity()];
     const textColor = this.variant() === "default" ? "" : OUTLINED_TEXT_COLORS[this.severity()];
     const disabledClass = this.disabled()?"opacity-50":"cursor-pointer";
-    const rounded = this.rounded()?"rounded-3xl":"rounded-lg"
+    const rounded = this.rounded()?"rounded-3xl":"rounded-md"
     return `${base} ${hover} ${border} ${disabledClass} ${textColor} ${rounded}`.trim();
   })
 

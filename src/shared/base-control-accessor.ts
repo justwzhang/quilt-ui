@@ -1,16 +1,35 @@
-import { booleanAttribute, computed, Directive, input, signal } from "@angular/core";
+import { booleanAttribute, computed, Directive, inject, Injector, input, signal } from "@angular/core";
 import { ControlValueAccessor } from "@angular/forms";
+import { FormField } from "@angular/forms/signals";
 
 @Directive({standalone: true})
 export abstract class BaseControlAccessor implements ControlValueAccessor{
     modelValue = signal<string | string[] | any | undefined>(undefined);
-    required = input(undefined, { transform: booleanAttribute });
-    disabled = input(undefined, { transform: booleanAttribute });
+    required = input<boolean | undefined>(undefined);
+    disabled = input<boolean | undefined>(undefined);
+    readonly = input<boolean | undefined>(undefined);
+    id = input(undefined);
     name = input<string | undefined>();
+
+
+    readonly injector = inject(Injector);
+    _formField: FormField<any> | null = null;
+
+    get formField(): FormField<any> | null {
+        if (this._formField === null) {
+            try {
+                this._formField = this.injector.get(FormField, null);
+            } catch {
+                this._formField = null;
+            }
+        }
+        return this._formField;
+    }
+
 
     _disabled = signal<boolean>(false);
 
-    $disabled = computed(() => this.disabled() || this._disabled());
+    $disabled = computed(() => this.disabled() || this._disabled() || this.readonly());
     
     onModelChange: Function = () => {};
 
