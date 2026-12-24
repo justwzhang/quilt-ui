@@ -1,12 +1,15 @@
-import { NgComponentOutlet } from '@angular/common';
-import { Component, computed, input, output } from '@angular/core';
-import { FILLED_COLORS, FILLED_HOVER_COLORS, OUTLINED_COLORS, OUTLINED_HOVER_COLORS, OUTLINED_TEXT_COLORS, QuiltComponentVarients } from '../../shared/shared-styles';
+import { Component, computed, input, ViewEncapsulation } from '@angular/core';
 import { QuiltButtonVariant } from './quilt-button.types';
+import { QuiltComponentVarients } from '../../shared/shared-styles';
 
 @Component({
   selector: 'q-button',
   templateUrl:'./quilt-button.component.html',
-  imports:[]
+  imports:[],
+  encapsulation: ViewEncapsulation.None,
+  host:{
+    '[class]':"wrapperClass()"
+  }
 })
 export class QuiltButton {
   readonly variant = input<QuiltButtonVariant>("default");
@@ -14,21 +17,12 @@ export class QuiltButton {
   readonly disabled = input<boolean>(false);
   readonly rounded = input<boolean>(false);
 
-  readonly bgOutlineMap = computed(()=>{
-    return this.variant() === "default"?FILLED_COLORS:OUTLINED_COLORS
-  });
-  readonly bgOutlineHoverMap = computed(()=>{
-    return this.variant() === "default"?FILLED_HOVER_COLORS:OUTLINED_HOVER_COLORS
-  });
+  readonly wrapperClass = computed(()=>{
+    return `q-button-wrapper ${this.variant()} ${this.severity()} ${this.rounded() ? "rounded" : ""}`.trim();
+  })
 
-  readonly extraClass = computed(()=>{
-    const border = this.variant() === "outlined"?"border":"";
-    const base = this.variant() === "text" ?"":this.bgOutlineMap()[this.severity()];
-    const hover = this.disabled() ? "" : this.bgOutlineHoverMap()[this.severity()];
-    const textColor = this.variant() === "default" ? "" : OUTLINED_TEXT_COLORS[this.severity()];
-    const disabledClass = this.disabled()?"opacity-50":"cursor-pointer";
-    const rounded = this.rounded()?"rounded-3xl":"rounded-md"
-    return `${base} ${hover} ${border} ${disabledClass} ${textColor} ${rounded}`.trim();
+  readonly buttonClass = computed(()=>{
+    return `q-button-button ${this.variant()} ${this.severity()} ${this.disabled() ? "disabled" : ""} ${this.rounded() ? "rounded" : ""}`.trim();
   })
 
 }

@@ -1,0 +1,142 @@
+@use '../../styles/variables/quilt-colors.scss';
+@use '../../styles/variables/quilt-variables.scss';
+
+:root {
+    --q-button-default-background: var(--color-primary-500);
+    --q-button-default-hover: var(--color-primary-600);
+    --q-button-default-text: white;
+    --q-button-outline-background: var(--color-primary-400);
+    --q-button-outline-hover: var(--color-primary-200);
+    --q-button-outline-text: var(--color-primary-400);
+}
+
+.q-button-wrapper {
+    --btn-radius: var(--border-radius-md);
+    display: inline-flex;
+    border-radius: var(--btn-radius);
+    border: none;
+    border: 1px solid transparent;
+    /* ── severity: sets the color tokens (inherited by the button) ── */
+    &.primary { 
+        --btn-bg: var(--color-primary-500);   
+        --btn-bg-hover: var(--color-primary-600);   
+        --btn-text: white;
+        --btn-outline: var(--color-primary-400);
+        --btn-outline-hover: var(--color-primary-200);
+        --btn-outline-text: var(--color-primary-400);
+    }
+    &.secondary { 
+        --btn-bg: var(--color-secondary-200); 
+        --btn-bg-hover: var(--color-secondary-300); 
+        --btn-text: var(--color-secondary-500); 
+        --btn-outline: var(--color-secondary-200);
+        --btn-outline-hover: var(--color-secondary-200);
+        --btn-outline-text: var(--color-secondary-400);
+    }
+    &.success { 
+        --btn-bg: var(--color-green-500);     
+        --btn-bg-hover: var(--color-green-600);
+        --btn-text: white;
+        --btn-outline: var(--color-green-400);
+        --btn-outline-hover: var(--color-green-200);
+        --btn-outline-text: var(--color-green-400);
+    }
+    &.info      { 
+        --btn-bg: var(--color-teal-500);
+        --btn-bg-hover: var(--color-teal-600);
+        --btn-text: white;
+        --btn-outline: var(--color-teal-400);
+        --btn-outline-hover: var(--color-teal-200);
+        --btn-outline-text: var(--color-teal-400);
+    }
+    &.warning   { 
+        --btn-bg: var(--color-orange-500);
+        --btn-bg-hover: var(--color-orange-600);
+        --btn-text: white;
+        --btn-outline: var(--color-orange-400);
+        --btn-outline-hover: var(--color-orange-200);
+        --btn-outline-text: var(--color-orange-400);
+    }
+    &.help      { 
+        --btn-bg: var(--color-purple-500);
+        --btn-bg-hover: var(--color-purple-600);
+        --btn-text: white;
+        --btn-outline: var(--color-purple-400);
+        --btn-outline-hover: var(--color-purple-200);
+        --btn-outline-text: var(--color-purple-400);
+    }
+    &.danger    { 
+        --btn-bg: var(--color-red-500);
+        --btn-bg-hover: var(--color-red-600);
+        --btn-text: white;
+        --btn-outline: var(--color-red-400);
+        --btn-outline-hover: var(--color-red-200);
+        --btn-outline-text: var(--color-red-400);
+    }
+    &.contrast  { 
+        --btn-bg: var(--color-gray-900);
+        --btn-bg-hover: var(--color-gray-800);
+        --btn-text: white;
+        --btn-outline: var(--color-gray-900);
+        --btn-outline-hover: var(--color-gray-200);
+        --btn-outline-text: var(--color-gray-900);
+    }
+    &.custom {
+        --btn-bg: var(--q-button-default-background);
+        --btn-bg-hover: var(--q-button-default-hover);
+        --btn-text: var(--q-button-default-text);
+        --btn-outline: var(--q-button-outline-background);
+        --btn-outline-hover: var(--q-button-outline-hover);
+        --btn-outline-text: var(--q-button-outline-text);
+    }
+
+    &.outlined {
+        border: 1px solid var(--btn-outline);
+    }
+
+    &.rounded {
+        --btn-radius: var(--border-radius-3xl);
+    }
+
+    &.rounded-none {
+        --btn-radius: 0;
+    }
+}
+
+.q-button-button {
+    display: flex;
+    justify-content: center;
+    flex: 1 1 auto;
+    padding: var(--default-padding-tb) var(--default-padding-lr);
+    border-radius: var(--btn-radius);
+    border: none;
+    cursor: pointer;
+    font-weight: 500;
+
+    &:active {
+        scale: 95% 95%;
+    }
+
+    &.disabled {
+        cursor: default;
+        opacity: 50%;
+    }
+
+    /* ── variant: consumes the severity tokens ── */
+    &.default {
+        background: var(--btn-bg);
+        color: var(--btn-text);
+        &:hover { background: var(--btn-bg-hover); }
+    }
+
+    &.outlined {
+        color: var(--btn-outline-text);
+        &:hover { background: var(--btn-outline-hover); }
+    }
+
+    &.text {
+        color: var(--btn-outline-text);
+        &:hover { background: var(--btn-outline-hover); }
+    }
+}
+
