@@ -2,12 +2,12 @@
 @use '../../styles/variables/quilt-variables.scss';
 
 :root {
-    --q-button-default-background: var(--color-primary-500);
-    --q-button-default-hover: var(--color-primary-600);
-    --q-button-default-text: white;
-    --q-button-outline-background: var(--color-primary-400);
-    --q-button-outline-hover: var(--color-primary-200);
-    --q-button-outline-text: var(--color-primary-400);
+    --q-button-custom-default-background: var(--color-primary-500);
+    --q-button-custom-default-hover: var(--color-primary-600);
+    --q-button-custom-default-text: white;
+    --q-button-custom-outline-background: var(--color-primary-400);
+    --q-button-custom-outline-hover: var(--color-primary-200);
+    --q-button-custom-outline-text: var(--color-primary-400);
 }
 
 .q-button-wrapper {
@@ -89,12 +89,12 @@
         --btn-outline-text: var(--color-gray-900);
     }
     &.custom {
-        --btn-bg: var(--q-button-default-background);
-        --btn-bg-hover: var(--q-button-default-hover);
-        --btn-text: var(--q-button-default-text);
-        --btn-outline: var(--q-button-outline-background);
-        --btn-outline-hover: var(--q-button-outline-hover);
-        --btn-outline-text: var(--q-button-outline-text);
+        --btn-bg: var(--q-button-custom-default-background);
+        --btn-bg-hover: var(--q-button-custom-default-hover);
+        --btn-text: var(--q-button-custom-default-text);
+        --btn-outline: var(--q-button-custom-outline-background);
+        --btn-outline-hover: var(--q-button-custom-outline-hover);
+        --btn-outline-text: var(--q-button-custom-outline-text);
     }
 
     &.rounded {
