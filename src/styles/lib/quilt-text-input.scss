@@ -1,0 +1,31 @@
+@use './variables/quilt-colors.scss';
+@use './variables/quilt-variables.scss';
+
+.q-inputtext {
+    border-color: var(--color-gray-300);
+    border-style: solid;
+    border-width: 1.5px;
+    padding: var(--default-padding-tb) var(--default-padding-lr);
+    width: var(--default-form-width);
+    border-radius: var(--border-radius-md);
+
+    &:hover {
+        border-color: var(--color-gray-500);
+    }
+
+    &:focus {
+        border-color: var(--color-primary-500);
+        outline: none;
+    }
+
+    &.q-invalid {
+        border-color: var(--color-red-500);
+    }
+
+    &.q-disabled {
+        background: var(--color-gray-200);
+        &:hover {
+            border-color: var(--color-gray-300);
+        }
+    }
+}

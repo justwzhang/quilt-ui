@@ -1,29 +1,4 @@
-// Global padding defaults for quilt-ui.
-// Import this file in your app (e.g. in styles.scss) to apply uniform padding.
-// Override any token below to change the defaults across the library.
+@import './variables/quilt-colors.scss';
+@import './variables/quilt-variables.scss';
 
-// --- Padding tokens (uniform defaults) ---
-$quilt-padding-sm: 0.15rem;   
-$quilt-padding-md: 0.5rem;    
-$quilt-padding-lg: 1rem;      
-
-// --- Uniform padding applied to common elements ---
-// Buttons and form controls share the same padding so spacing feels consistent.
-button,
-[role="button"],
-input,
-select,
-textarea {
-  padding: $quilt-padding-sm $quilt-padding-md;
-}
-
-// Larger interactive surfaces get a bit more breathing room.
-.quilt-ui-card,
-.quilt-ui-panel {
-  padding: $quilt-padding-lg;
-}
-
-// Tight spacing for compact controls.
-.quilt-ui-compact {
-  padding: $quilt-padding-sm;
-}
+@import './lib/quilt-text-input.scss';
