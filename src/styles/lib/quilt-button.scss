@@ -15,7 +15,6 @@
     display: inline-flex;
     border-radius: var(--btn-radius);
     border: none;
-    border: 1px solid transparent;
     /* ── severity: sets the color tokens (inherited by the button) ── */
     &.primary { 
         --btn-bg: var(--color-primary-500);   
@@ -32,6 +31,14 @@
         --btn-outline: var(--color-secondary-200);
         --btn-outline-hover: var(--color-secondary-200);
         --btn-outline-text: var(--color-secondary-400);
+    }
+    &.slate { 
+        --btn-bg: var(--color-gray-200); 
+        --btn-bg-hover: var(--color-gray-300); 
+        --btn-text: var(--color-gray-500); 
+        --btn-outline: var(--color-gray-200);
+        --btn-outline-hover: var(--color-gray-200);
+        --btn-outline-text: var(--color-gray-400);
     }
     &.success { 
         --btn-bg: var(--color-green-500);     
@@ -90,10 +97,6 @@
         --btn-outline-text: var(--q-button-outline-text);
     }
 
-    &.outlined {
-        border: 1px solid var(--btn-outline);
-    }
-
     &.rounded {
         --btn-radius: var(--border-radius-3xl);
     }
@@ -109,7 +112,7 @@
     flex: 1 1 auto;
     padding: var(--default-padding-tb) var(--default-padding-lr);
     border-radius: var(--btn-radius);
-    border: none;
+    border: 1px solid transparent;
     cursor: pointer;
     font-weight: 500;
 
@@ -125,11 +128,13 @@
     /* ── variant: consumes the severity tokens ── */
     &.default {
         background: var(--btn-bg);
+        border-color: var(--btn-bg);
         color: var(--btn-text);
         &:hover { background: var(--btn-bg-hover); }
     }
 
     &.outlined {
+        border-color: var(--btn-outline);
         color: var(--btn-outline-text);
         &:hover { background: var(--btn-outline-hover); }
     }

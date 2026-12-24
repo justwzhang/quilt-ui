@@ -1,1 +1,1 @@
-export type QuiltComponentVarients = "primary" | "secondary" | "success" | "info" | "warning" | "help" | "danger" | "contrast" | "custom";
+export type QuiltComponentVarients = "primary" | "secondary" | "success" | "info" | "warning" | "help" | "danger" | "contrast" | "custom" | "slate";
