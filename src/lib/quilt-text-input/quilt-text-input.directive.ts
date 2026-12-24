@@ -59,9 +59,7 @@ export class QuiltTextInput extends BaseControlAccessor {
     readonly class = computed(()=>{
         const disabledClass = this.$disabled() ? "q-disabled" : "";
         const invalidClass = this.formField && this.formField.errors().length > 0 ? "q-invalid" :"";
-        const temp = `q-inputtext ${disabledClass} ${invalidClass}`.trim();
-        console.log(temp)
-        return temp;
+        return `q-inputtext ${disabledClass} ${invalidClass}`.trim();;
     })
 
     override writeControlValue(value: any, setModelValue: (value: any) => void): void {

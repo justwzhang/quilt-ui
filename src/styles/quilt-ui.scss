@@ -1,4 +1,7 @@
 @import './variables/quilt-colors.scss';
 @import './variables/quilt-variables.scss';
 
-@import './lib/quilt-text-input.scss';
+@layer components {
+    @import './lib/quilt-text-input.scss';
+    @import './lib/quilt-button.scss';
+}
