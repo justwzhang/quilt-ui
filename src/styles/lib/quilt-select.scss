@@ -59,25 +59,8 @@
 .q-select-menu {
     display: flex;
     flex-direction: column;
-    background: white;
-    border: 1px solid var(--color-gray-300);
-    border-radius: var(--border-radius-md);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-    z-index: 1;
-}
-
-/* Non-inline (overlay): floats above content */
-.q-select-wrapper.overlay .q-select-menu {
-    position: absolute;
-    inset-block-start: 100%;
-    inset-inline: 0;
-    margin-block-start: 2px;
-}
-
-/* Inline: in normal flow, pushes content down */
-.q-select-wrapper.inline .q-select-menu {
-    position: static;
-    margin-block-start: 2px;
+    max-height: var(--q-select-menu-max-height);
+    overflow-y: auto;
 }
 
 .q-select-option {

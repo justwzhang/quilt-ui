@@ -2,12 +2,12 @@
     <span class="q-select-value">{{ displayValue() }}</span>
     <span class="q-select-arrow"></span>
 </button>
-@if (open()) {
-    <div class="q-select-menu" [class]="menuClass()">
+<q-overlay [visible]="open()" (visibleChange)="open.set($event)" [mode]="'overlay'">
+    <div class="q-select-menu">
         @for (opt of options(); track opt.value) {
             <button type="button" class="q-select-option" (click)="select(opt)" [attr.aria-selected]="opt.value === modelValue()">
                 {{ opt.label }}
             </button>
         }
     </div>
-}
+</q-overlay>
