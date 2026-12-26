@@ -1,12 +1,25 @@
 <button type="button" class="q-select-trigger" (click)="toggle()" [disabled]="$disabled()">
     <span class="q-select-value">{{ displayValue() }}</span>
+    @if (showClear() && hasSelection()) {
+        <button type="button" class="q-select-clear" (click)="clear()" aria-label="Clear selection"></button>
+    }
     <span class="q-select-arrow"></span>
 </button>
 <q-overlay [visible]="open()" (visibleChange)="open.set($event)" [mode]="'overlay'">
+    @if (filtered()) {
+        <input class="q-select-filter" type="text" [value]="filterText()" (input)="onFilterInput($event)" placeholder="Search" />
+    }
     <div class="q-select-menu">
-        @for (opt of options(); track opt.value) {
+        @for (opt of filteredOptions(); track opt.value) {
             <button type="button" class="q-select-option" (click)="select(opt)" [attr.aria-selected]="opt.value === modelValue()">
-                {{ opt.label }}
+                @if (itemTemplate) {
+                    <ng-container *ngTemplateOutlet="itemTemplate; context: { item: opt }"></ng-container>
+                } @else {
+                    {{ opt.label }}
+                }
+                @if (selectedItemTemplate) {
+                    <ng-container *ngTemplateOutlet="selectedItemTemplate; context: { selectedItem: options().find(o => o.value === modelValue()) }"></ng-container>
+                }
             </button>
         }
     </div>
