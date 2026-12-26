@@ -4,11 +4,12 @@ import { NgTemplateOutlet } from '@angular/common';
 import { QuiltSelectOption } from './quilt-select.types';
 import { BaseControlAccessor } from '../../shared/base-control-accessor';
 import { QuiltOverlay } from '../quilt-overlay/quilt-overlay.component';
+import { QuiltTextInput } from '../quilt-text-input/quilt-text-input.directive';
 
 @Component({
     selector: 'q-select',
     templateUrl: './quilt-select.component.html',
-    imports: [QuiltOverlay, NgTemplateOutlet],
+    imports: [QuiltOverlay, NgTemplateOutlet, QuiltTextInput],
     encapsulation: ViewEncapsulation.None,
     providers: [{
         provide: NG_VALUE_ACCESSOR,

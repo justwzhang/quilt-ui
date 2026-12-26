@@ -7,7 +7,7 @@
 </button>
 <q-overlay [visible]="open()" (visibleChange)="open.set($event)" [mode]="'overlay'">
     @if (filtered()) {
-        <input class="q-select-filter" type="text" [value]="filterText()" (input)="onFilterInput($event)" placeholder="Search" />
+        <input qTextInput class="q-select-filter" type="text" [value]="filterText()" (input)="onFilterInput($event)" placeholder="Search" />
     }
     <div class="q-select-menu">
         @for (opt of filteredOptions(); track opt.value) {
