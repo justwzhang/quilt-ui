@@ -40,6 +40,66 @@ readonly options: QuiltSelectOption[] = [
 
 The selected value is the option's `value`, while `label` is displayed in the trigger and default option rows.
 
+## Multiple selection
+
+Set `multiple` to use an array of option values:
+
+```ts
+selected: string[] = [];
+```
+
+```html
+<q-select
+  [options]="options"
+  [multiple]="true"
+  [(ngModel)]="selected"
+/>
+```
+
+Selecting an option appends its value to the array. Clicking an already selected option removes it. The menu remains open while options are toggled.
+
+When multiple values are selected, the trigger displays the first selected label and a count:
+
+```text
+Alpha (+2 more)
+```
+
+No count suffix is displayed when one value is selected.
+
+## Chips
+
+Set `chips` to render every selected option as a chip in the trigger:
+
+```html
+<q-select
+  [options]="options"
+  [multiple]="true"
+  [chips]="true"
+/>
+```
+
+The default chip contains the option label and a remove button. Clicking the remove button removes that value without opening or closing the menu.
+
+### Custom chip template
+
+Provide a named `#chip` template to customize the chip content:
+
+```html
+<q-select
+  [options]="options"
+  [multiple]="true"
+  [chips]="true"
+>
+  <ng-template #chip let-chip="chip">
+    <span>{{ chip.label }} ({{ chip.value }})</span>
+  </ng-template>
+</q-select>
+```
+
+The template outlet context key is `chip`. Use `let-chip="chip"` to bind it to a local name.
+
+The component still owns the chip wrapper and remove button, so the remove behavior remains consistent.
+
 ## Form integration
 
 `q-select` implements `ControlValueAccessor`, so it can be used with Angular forms.
@@ -137,6 +197,8 @@ If `#item` is not provided, the component renders `option.label`. `#selectedItem
 | `filtered` | `boolean \| undefined` | `undefined` | Enables the search input. |
 | `filterBy` | `string \| undefined` | `undefined` | Option field used for filtering; falls back to `label`. |
 | `showClear` | `boolean \| undefined` | `undefined` | Shows the clear button when a value is selected. |
+| `multiple` | `boolean` | `false` | Stores selected values as an array and toggles options without closing the menu. |
+| `chips` | `boolean` | `false` | Displays all selected values as chips in the trigger. Requires `multiple`. |
 | `disabled` | inherited | `false` | Disables the select trigger. |
 | `readonly` | inherited | `false` | Disables interaction. |
 | `required` | inherited | `undefined` | Marks the control required. |
@@ -147,6 +209,9 @@ If `#item` is not provided, the component renders `option.label`. `#selectedItem
 - The menu uses `q-overlay` and is anchored to the select wrapper.
 - The menu's scroll area is `.q-select-menu`; the overlay itself does not scroll.
 - Selecting an option closes the menu and clears the filter text.
+- In multiple mode, selecting an option toggles it in the value array and keeps the menu open.
+- In multiple mode, clearing sets the value to an empty array.
+- In chips mode, chip removal updates the value array without toggling the menu.
 - Closing the menu clears the filter text.
 - Clearing a selection clears the filter text and marks the control touched.
 
@@ -159,5 +224,8 @@ The select uses the global form width and radius variables:
 - `--q-select-menu-max-height`
 - `--default-padding-tb`
 - `--default-padding-lr`
+- `--color-gray-200`
+- `--color-gray-500`
+- `--color-gray-700`
 
 Apply `class="rounded-none"` to the `q-select` host to remove the trigger radius.

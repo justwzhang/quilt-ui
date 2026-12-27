@@ -12,6 +12,8 @@ import { QuiltSelectOption } from './quilt-select.types';
       [filtered]="filtered"
       [filterBy]="filterBy"
       [showClear]="showClear"
+      [multiple]="multiple"
+      [chips]="chips"
     >
       <ng-template #item let-option="item">
         <span class="custom-option">{{ option.label }}</span>
@@ -20,6 +22,9 @@ import { QuiltSelectOption } from './quilt-select.types';
         @if (selected) {
           <span class="selected-option">{{ selected.label }}</span>
         }
+      </ng-template>
+      <ng-template #chip let-chip="chip">
+        <span class="custom-chip">{{ chip.label }}</span>
       </ng-template>
     </q-select>
   `,
@@ -33,6 +38,8 @@ class TestHost {
   filtered = false;
   filterBy = 'label';
   showClear = false;
+  multiple = false;
+  chips = false;
 }
 
 describe('QuiltSelect', () => {
@@ -121,5 +128,49 @@ describe('QuiltSelect', () => {
 
     const selected = fixture.nativeElement.querySelector('.selected-option');
     expect(selected?.textContent).toContain('Alpha');
+  });
+
+  it('toggles multiple values without closing the menu', () => {
+    host.multiple = true;
+    fixture.detectChanges();
+    openMenu();
+
+    let options = fixture.nativeElement.querySelectorAll('.q-select-option') as NodeListOf<HTMLButtonElement>;
+    options[0].click();
+    fixture.detectChanges();
+    options[1].click();
+    fixture.detectChanges();
+
+    const trigger = fixture.nativeElement.querySelector('.q-select-trigger') as HTMLButtonElement;
+    expect(trigger.textContent).toContain('Alpha (+1 more)');
+    expect(fixture.nativeElement.querySelector('.q-select-menu')).not.toBeNull();
+
+    options = fixture.nativeElement.querySelectorAll('.q-select-option') as NodeListOf<HTMLButtonElement>;
+    options[0].click();
+    fixture.detectChanges();
+
+    expect(trigger.textContent).toContain('Beta');
+  });
+
+  it('renders selected values as custom chips and removes them', () => {
+    host.multiple = true;
+    host.chips = true;
+    fixture.detectChanges();
+    openMenu();
+
+    let options = fixture.nativeElement.querySelectorAll('.q-select-option') as NodeListOf<HTMLButtonElement>;
+    options[0].click();
+    fixture.detectChanges();
+    options[1].click();
+    fixture.detectChanges();
+
+    const chips = fixture.nativeElement.querySelectorAll('.q-select-chip');
+    expect(chips).toHaveLength(2);
+    expect(chips[0].querySelector('.custom-chip')?.textContent).toContain('Alpha');
+
+    (chips[0].querySelector('.q-select-chip-remove') as HTMLButtonElement).click();
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelectorAll('.q-select-chip')).toHaveLength(1);
   });
 });
