@@ -6,4 +6,6 @@ export * from './lib/quilt-overlay/quilt-overlay.component';
 export * from './lib/quilt-overlay/quilt-overlay.types';
 export * from './lib/quilt-input-group/quilt-input-group.component';
 export * from './lib/quilt-input-group/quilt-input-group-extra.component';
+export * from './lib/quilt-float-label/quilt-float-label.component';
+export * from './lib/quilt-float-label/quilt-float-label.types';
 export * from './shared/quilt-overlay-service';

@@ -81,7 +81,7 @@ export class QuiltSelect extends BaseControlAccessor {
     });
 
     readonly wrapperClass = computed(() => {
-        return `q-select-wrapper ${this.$disabled() ? 'disabled' : ''} ${this.$ariaInvalid() ? 'q-invalid' : ''}`.trim();
+        return `q-select-wrapper ${this.$disabled() ? 'disabled' : ''} ${this.$ariaInvalid() ? 'q-invalid' : ''} ${this.hasSelection() ? 'q-selected' : ''}`.trim();
     });
 
     toggle(): void {

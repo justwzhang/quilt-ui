@@ -8,7 +8,7 @@ export abstract class BaseControlAccessor implements ControlValueAccessor{
     required = input<boolean | undefined>(undefined);
     disabled = input<boolean | undefined>(undefined);
     readonly = input<boolean | undefined>(undefined);
-    id = input(undefined);
+    id = input<string | undefined>();
     name = input<string | undefined>();
 
     readonly injector = inject(Injector);

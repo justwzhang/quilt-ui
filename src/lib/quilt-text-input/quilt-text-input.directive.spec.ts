@@ -77,4 +77,13 @@ describe('QuiltTextInput', () => {
     const input = fixture.nativeElement.querySelector('input') as HTMLInputElement;
     expect(input.value).toBe('');
   });
+
+  it('does not render undefined when placeholder is absent', () => {
+    host.placeholder.set(undefined as unknown as string);
+    fixture.detectChanges();
+
+    const input = fixture.nativeElement.querySelector('input') as HTMLInputElement;
+    expect(input.value).toBe('');
+    expect(input.placeholder).toBe('');
+  });
 });
