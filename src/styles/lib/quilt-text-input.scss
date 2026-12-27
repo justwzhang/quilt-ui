@@ -10,16 +10,17 @@
     border-radius: var(--border-radius-md);
 
     &:hover {
-        border-color: var(--color-gray-500);
+        border-color: var(--color-gray-400);
+        outline: none;
     }
 
     &:focus {
-        border-color: var(--color-primary-500);
+        border-color: var(--color-primary-400);
         outline: none;
     }
 
     &.q-invalid {
-        border-color: var(--color-red-500);
+        border-color: var(--color-red-400);
     }
 
     &.q-disabled {

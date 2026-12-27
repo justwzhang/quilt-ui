@@ -1,0 +1,7 @@
+@if (visible()) {
+    <div #root class="q-overlay-root" [class]="rootClass()" [style]="rootStyle()">
+        <div #content class="q-overlay-content" [class]="contentClass()" [style]="contentStyle()">
+            <ng-content />
+        </div>
+    </div>
+}

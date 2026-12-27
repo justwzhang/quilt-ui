@@ -1,6 +1,6 @@
 import { Component, computed, input, ViewEncapsulation } from '@angular/core';
 import { QuiltButtonVariant } from './quilt-button.types';
-import { QuiltComponentVarients } from '../../shared/shared-styles';
+import { QuiltComponentVarients } from '../../shared/constants';
 
 @Component({
   selector: 'q-button',

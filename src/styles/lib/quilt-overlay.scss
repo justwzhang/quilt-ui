@@ -1,0 +1,131 @@
+@use '../../styles/variables/quilt-colors.scss';
+@use '../../styles/variables/quilt-variables.scss';
+
+.q-overlay-host {
+    flex: 0 0 0;
+    width: 0;
+    height: 0;
+}
+
+.q-overlay-host.modal {
+    position: static;
+}
+
+/* Overlay mode: anchored to the wrapper. No scroll here — the parent handles it. */
+.q-overlay-root {
+    position: absolute;
+    inset-block-start: 100%;
+    left: 0;
+    width: 100%;
+    margin-block-start: 2px;
+    z-index: 1;
+    overflow: hidden;
+}
+
+/* Flipped up: opens above the trigger when there's less room below */
+.q-overlay-root.up {
+    inset-block-start: auto;
+    inset-block-end: 100%;
+    margin-block-start: 0;
+    margin-block-end: 2px;
+}
+
+/* Modal mode: full-screen fixed layer */
+.q-overlay-modal {
+    position: fixed;
+    inset: 0;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 1000;
+    overflow: hidden;
+}
+
+/* Modal direction positioning */
+.q-overlay-center {
+    align-items: center;
+    justify-content: center;
+}
+
+.q-overlay-top {
+    align-items: flex-start;
+}
+
+.q-overlay-top-start {
+    align-items: flex-start;
+    justify-content: flex-start;
+}
+
+.q-overlay-top-end {
+    align-items: flex-start;
+    justify-content: flex-end;
+}
+
+.q-overlay-bottom {
+    align-items: flex-end;
+}
+
+.q-overlay-bottom-start {
+    align-items: flex-end;
+    justify-content: flex-start;
+}
+
+.q-overlay-bottom-end {
+    align-items: flex-end;
+    justify-content: flex-end;
+}
+
+.q-overlay-left {
+    justify-content: flex-start;
+}
+
+.q-overlay-left-start {
+    justify-content: flex-start;
+    align-items: flex-start;
+}
+
+.q-overlay-left-end {
+    justify-content: flex-start;
+    align-items: flex-end;
+}
+
+.q-overlay-right {
+    justify-content: flex-end;
+}
+
+.q-overlay-right-start {
+    justify-content: flex-end;
+    align-items: flex-start;
+}
+
+.q-overlay-right-end {
+    justify-content: flex-end;
+    align-items: flex-end;
+}
+
+@keyframes q-overlay-show {
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.q-overlay-content {
+    background: white;
+    border: 1px solid var(--color-gray-300);
+    border-radius: var(--border-radius-md);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transform-origin: top;
+    will-change: transform;
+    animation: q-overlay-show 0.2s ease;
+}
+
+.q-overlay-modal .q-overlay-content {
+    transform-origin: center;
+}

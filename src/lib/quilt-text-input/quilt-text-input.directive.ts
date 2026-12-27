@@ -29,7 +29,7 @@ import { BaseControlAccessor } from "../../shared/base-control-accessor";
         '[aria-required]': '$ariaRequired()',
         '[aria-readonly]': '$ariaReadonly()',
         '[aria-disabled]': '$ariaDisabled()',
-        '[value]': 'modelValue()',
+        '[value]': 'value() ?? modelValue() ?? ""',
         '(input)': 'onInput($event)',
         '[disabled]': '$disabled()',
         '[placeholder]': 'placeholder()'
@@ -39,6 +39,7 @@ export class QuiltTextInput extends BaseControlAccessor {
 
     readonly temp = input("")
 
+    readonly value = input<string | undefined>();
     readonly placeholder = input<string | undefined>();
     readonly maxlength = input<number | undefined>();
     readonly minlength = input<number | undefined>();
