@@ -1,0 +1,82 @@
+@use '../../styles/variables/quilt-colors.scss';
+@use '../../styles/variables/quilt-variables.scss';
+
+.q-input-group {
+    display: inline-flex;
+    align-items: stretch;
+    width: fit-content;
+    max-width: 100%;
+}
+
+.q-input-group > * {
+    margin: 0;
+}
+
+.q-input-group > :not(:first-child) {
+    margin-inline-start: -1px;
+}
+
+.q-input-group > .q-inputtext,
+.q-input-group > .q-select-wrapper,
+.q-input-group > .q-button-wrapper,
+.q-input-group > .q-input-group-extra {
+    border-radius: 0;
+}
+
+.q-input-group > .q-inputtext,
+.q-input-group > .q-select-wrapper {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.q-input-group > .q-button-wrapper,
+.q-input-group > .q-input-group-extra {
+    flex: 0 0 auto;
+}
+
+.q-input-group > .q-button-wrapper > .q-button-button,
+.q-input-group > .q-select-wrapper > .q-select-trigger {
+    border-radius: 0;
+    margin: 0;
+}
+
+.q-input-group > :focus-within {
+    position: relative;
+    z-index: 1;
+}
+
+.q-input-group > :first-child,
+.q-input-group > :first-child > .q-button-button,
+.q-input-group > :first-child > .q-select-trigger {
+    border-start-start-radius: var(--border-radius-md);
+    border-end-start-radius: var(--border-radius-md);
+}
+
+.q-input-group > :last-child,
+.q-input-group > :last-child > .q-button-button,
+.q-input-group > :last-child > .q-select-trigger {
+    border-start-end-radius: var(--border-radius-md);
+    border-end-end-radius: var(--border-radius-md);
+}
+
+.q-input-group-extra {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.5rem;
+    padding: var(--default-padding-tb) var(--default-padding-lr);
+    border: 1px solid var(--color-gray-300);
+    background: var(--color-gray-100);
+    color: var(--color-gray-700);
+    font-weight: 500;
+}
+
+.q-input-group-extra:has(.q-button-wrapper) {
+    padding: 0;
+    overflow: hidden;
+}
+
+.q-input-group-extra > .q-button-wrapper,
+.q-input-group-extra > .q-button-wrapper > .q-button-button {
+    border-radius: 0;
+}
