@@ -1,7 +1,28 @@
 <button type="button" class="q-select-trigger" (click)="toggle()" [disabled]="$disabled()">
-    <span class="q-select-value">{{ displayValue() }}</span>
+    <span class="q-select-value">
+        @if (multiple() && chips()) {
+            @if (selectedOptions().length) {
+                <span class="q-select-chips">
+                    @for (opt of selectedOptions(); track opt.value) {
+                        <span class="q-select-chip">
+                            @if (chipTemplate) {
+                                <ng-container *ngTemplateOutlet="chipTemplate; context: { chip: opt }"></ng-container>
+                            } @else {
+                                <span class="q-select-chip-label">{{ opt.label }}</span>
+                            }
+                            <button type="button" class="q-select-chip-remove" (click)="removeChip(opt, $event)" [attr.aria-label]="'Remove ' + opt.label"></button>
+                        </span>
+                    }
+                </span>
+            } @else {
+                {{ placeholder() ?? '' }}
+            }
+        } @else {
+            {{ displayValue() }}
+        }
+    </span>
     @if (showClear() && hasSelection()) {
-        <button type="button" class="q-select-clear" (click)="clear()" aria-label="Clear selection"></button>
+        <button type="button" class="q-select-clear" (click)="clear($event)" aria-label="Clear selection"></button>
     }
     <span class="q-select-arrow"></span>
 </button>
@@ -11,14 +32,14 @@
     }
     <div class="q-select-menu">
         @for (opt of filteredOptions(); track opt.value) {
-            <button type="button" class="q-select-option" (click)="select(opt)" [attr.aria-selected]="opt.value === modelValue()">
+            <button type="button" class="q-select-option" (click)="select(opt)" [attr.aria-selected]="isSelected(opt)">
                 @if (itemTemplate) {
                     <ng-container *ngTemplateOutlet="itemTemplate; context: { item: opt }"></ng-container>
                 } @else {
                     {{ opt.label }}
                 }
                 @if (selectedItemTemplate) {
-                    <ng-container *ngTemplateOutlet="selectedItemTemplate; context: { selectedItem: options().find(o => o.value === modelValue()) }"></ng-container>
+                    <ng-container *ngTemplateOutlet="selectedItemTemplate; context: { selectedItem: selectedOption(opt) }"></ng-container>
                 }
             </button>
         }
