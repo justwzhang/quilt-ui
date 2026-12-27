@@ -4,4 +4,6 @@ export * from './lib/quilt-select/quilt-select.component';
 export * from './lib/quilt-select/quilt-select.types';
 export * from './lib/quilt-overlay/quilt-overlay.component';
 export * from './lib/quilt-overlay/quilt-overlay.types';
+export * from './lib/quilt-input-group/quilt-input-group.component';
+export * from './lib/quilt-input-group/quilt-input-group-extra.component';
 export * from './shared/quilt-overlay-service';

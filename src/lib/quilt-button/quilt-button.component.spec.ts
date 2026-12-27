@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { QuiltButton } from './quilt-button.component';
-import { QuiltComponentVarients } from '../../shared/shared-styles';
+import { QuiltComponentVarients } from '../../shared/constants';
 
 @Component({
   imports: [QuiltButton],
