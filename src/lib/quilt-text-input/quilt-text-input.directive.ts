@@ -32,7 +32,7 @@ import { BaseControlAccessor } from "../../shared/base-control-accessor";
         '[value]': 'value() ?? modelValue() ?? ""',
         '(input)': 'onInput($event)',
         '[disabled]': '$disabled()',
-        '[placeholder]': 'placeholder()'
+        '[placeholder]': 'placeholder() ?? ""'
     }
 })
 export class QuiltTextInput extends BaseControlAccessor {

@@ -11,7 +11,7 @@ import { QuiltFloatLabelVariant } from './quilt-float-label.types';
     }
 })
 export class QuiltFloatLabel {
-    readonly variant = input<QuiltFloatLabelVariant>('over');
+    readonly variant = input<QuiltFloatLabelVariant>('on');
 
     readonly wrapperClass = computed(() => {
         return `q-float-label q-float-label-${this.variant()}`;
