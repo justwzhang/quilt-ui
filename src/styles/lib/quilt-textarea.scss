@@ -39,4 +39,8 @@
         overflow: hidden;
         resize: none;
     }
+
+    &.q-textarea-no-resize {
+        resize: none;
+    }
 }

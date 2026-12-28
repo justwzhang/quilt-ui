@@ -56,6 +56,7 @@ export class QuiltTextarea extends BaseControlAccessor {
     readonly ariaLabel = input<string | undefined>();
     readonly ariaDescribedBy = input<string | undefined>();
     readonly autoResize = input(false, { transform: booleanAttribute });
+    readonly disableResize = input(true, { transform: booleanAttribute });
 
     private readonly elementRef = inject(ElementRef<HTMLTextAreaElement>);
     private readonly renderer = inject(Renderer2);
@@ -70,7 +71,8 @@ export class QuiltTextarea extends BaseControlAccessor {
         const invalidClass = this.$ariaInvalid() ? 'q-invalid' : '';
         const filledClass = this.hasValue() ? 'q-filled' : '';
         const resizeClass = this.autoResize() ? 'q-textarea-resizable' : '';
-        return `q-textarea ${disabledClass} ${invalidClass} ${filledClass} ${resizeClass}`.trim();
+        const noResizeClass = this.disableResize() ? 'q-textarea-no-resize' : '';
+        return `q-textarea ${disabledClass} ${invalidClass} ${filledClass} ${resizeClass} ${noResizeClass}`.trim();
     });
 
     readonly hasValue = computed(() => {

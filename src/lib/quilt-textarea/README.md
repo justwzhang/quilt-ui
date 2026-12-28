@@ -27,6 +27,16 @@ export class App {}
 
 Auto-resize sets the height from the textarea scroll height and disables manual resizing.
 
+## Disable resize
+
+Manual resizing is disabled by default.
+
+```html
+<textarea qTextarea [disableResize]="false"></textarea>
+```
+
+Setting `disableResize` to `false` restores the native resize handle.
+
 ## Form integration
 
 ```html
@@ -69,5 +79,6 @@ The directive adds `q-disabled` for disabled or readonly state and `q-invalid` f
 | `autocomplete` | `string \| undefined` | `undefined` | Native autocomplete hint. |
 | `spellcheck` | `boolean \| undefined` | `undefined` | Native spellcheck state. |
 | `autoResize` | `boolean` | `false` | Resizes to content height. |
+| `disableResize` | `boolean` | `true` | Disables the native resize handle. |
 | `disabled` | inherited | `false` | Disables the textarea. |
 | `readonly` | inherited | `false` | Participates in disabled behavior. |

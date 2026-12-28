@@ -9,6 +9,7 @@ import { QuiltTextarea } from './quilt-textarea.directive';
         <textarea
             qTextarea
             [autoResize]="autoResize()"
+            [disableResize]="disableResize()"
             [disabled]="disabled()"
             [readonly]="readonly()"
             [value]="value()"
@@ -17,6 +18,7 @@ import { QuiltTextarea } from './quilt-textarea.directive';
 })
 class TestHost {
     readonly autoResize = signal(false);
+    readonly disableResize = signal(true);
     readonly disabled = signal(false);
     readonly readonly = signal(false);
     readonly value = signal('');
@@ -68,6 +70,19 @@ describe('QuiltTextarea', () => {
 
         const textarea = fixture.nativeElement.querySelector('textarea') as HTMLTextAreaElement;
         expect(textarea.classList).toContain('q-textarea-resizable');
+    });
+
+    it('disables resize by default', () => {
+        const textarea = fixture.nativeElement.querySelector('textarea') as HTMLTextAreaElement;
+        expect(textarea.classList).toContain('q-textarea-no-resize');
+    });
+
+    it('restores the resize handle when disableResize is false', () => {
+        host.disableResize.set(false);
+        fixture.detectChanges();
+
+        const textarea = fixture.nativeElement.querySelector('textarea') as HTMLTextAreaElement;
+        expect(textarea.classList).not.toContain('q-textarea-no-resize');
     });
 
     it('adds q-filled for a value', () => {
