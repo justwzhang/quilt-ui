@@ -1,0 +1,38 @@
+<input
+    type="text"
+    [class]="inputClass()"
+    [id]="id()"
+    [name]="name()"
+    [value]="displayValue()"
+    [placeholder]="placeholder() ?? ''"
+    [disabled]="$disabled()"
+    [readonly]="readonly()"
+    [attr.inputmode]="inputMode()"
+    [attr.aria-invalid]="$ariaInvalid()"
+    [attr.aria-required]="required()"
+    [attr.aria-valuemin]="min()"
+    [attr.aria-valuemax]="max()"
+    [attr.aria-valuenow]="modelValue()"
+    role="spinbutton"
+    (focus)="onFocus()"
+    (input)="onInput($event)"
+    (blur)="onBlur()"
+/>
+@if (showButtons()) {
+    <span class="q-input-number-buttons">
+        <button
+            type="button"
+            class="q-input-number-button q-input-number-increment"
+            [disabled]="$disabled()"
+            aria-label="Increment"
+            (click)="increment()"
+        ></button>
+        <button
+            type="button"
+            class="q-input-number-button q-input-number-decrement"
+            [disabled]="$disabled()"
+            aria-label="Decrement"
+            (click)="decrement()"
+        ></button>
+    </span>
+}

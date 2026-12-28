@@ -1,0 +1,56 @@
+@use '../../styles/variables/quilt-colors.scss';
+@use '../../styles/variables/quilt-variables.scss';
+
+.q-float-label {
+    display: block;
+    position: relative;
+}
+
+.q-float-label > label {
+    position: absolute;
+    inset-inline-start: var(--default-padding-lr);
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--color-gray-500);
+    font-size: 1rem;
+    line-height: 1;
+    pointer-events: none;
+    transition:
+        top 0.2s ease,
+        transform 0.2s ease,
+        font-size 0.2s ease,
+        padding 0.2s ease,
+        background 0.2s ease,
+        color 0.2s ease;
+}
+
+.q-float-label:has(.q-inputtext:focus) > label,
+.q-float-label:has(.q-inputtext.q-filled) > label,
+.q-float-label:has(.q-select-trigger:focus) > label,
+.q-float-label:has(.q-select-wrapper.q-selected) > label {
+    top: 0;
+    font-size: 0.75rem;
+    color: var(--color-gray-700);
+}
+
+.q-float-label-over:has(.q-inputtext:focus) > label,
+.q-float-label-over:has(.q-inputtext.q-filled) > label,
+.q-float-label-over:has(.q-select-trigger:focus) > label,
+.q-float-label-over:has(.q-select-wrapper.q-selected) > label {
+    transform: translateY(-100%);
+}
+
+.q-float-label-on:has(.q-inputtext:focus) > label,
+.q-float-label-on:has(.q-inputtext.q-filled) > label,
+.q-float-label-on:has(.q-select-trigger:focus) > label,
+.q-float-label-on:has(.q-select-wrapper.q-selected) > label {
+    transform: translateY(-50%);
+    padding: 0 4px;
+    border-radius: var(--border-radius-sm);
+    background: white;
+}
+
+.q-float-label:has(.q-inputtext:focus) > label,
+.q-float-label:has(.q-select-trigger:focus) > label {
+    color: var(--color-primary-500);
+}
