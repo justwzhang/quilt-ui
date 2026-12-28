@@ -26,6 +26,8 @@
 
 .q-float-label:has(.q-inputtext:focus) > label,
 .q-float-label:has(.q-inputtext.q-filled) > label,
+.q-float-label:has(.q-textarea:focus) > label,
+.q-float-label:has(.q-textarea.q-filled) > label,
 .q-float-label:has(.q-select-trigger:focus) > label,
 .q-float-label:has(.q-select-wrapper.q-selected) > label {
     top: 0;
@@ -35,6 +37,8 @@
 
 .q-float-label-over:has(.q-inputtext:focus) > label,
 .q-float-label-over:has(.q-inputtext.q-filled) > label,
+.q-float-label-over:has(.q-textarea:focus) > label,
+.q-float-label-over:has(.q-textarea.q-filled) > label,
 .q-float-label-over:has(.q-select-trigger:focus) > label,
 .q-float-label-over:has(.q-select-wrapper.q-selected) > label {
     transform: translateY(-100%);
@@ -42,6 +46,8 @@
 
 .q-float-label-on:has(.q-inputtext:focus) > label,
 .q-float-label-on:has(.q-inputtext.q-filled) > label,
+.q-float-label-on:has(.q-textarea:focus) > label,
+.q-float-label-on:has(.q-textarea.q-filled) > label,
 .q-float-label-on:has(.q-select-trigger:focus) > label,
 .q-float-label-on:has(.q-select-wrapper.q-selected) > label {
     transform: translateY(-50%);
@@ -51,6 +57,7 @@
 }
 
 .q-float-label:has(.q-inputtext:focus) > label,
+.q-float-label:has(.q-textarea:focus) > label,
 .q-float-label:has(.q-select-trigger:focus) > label {
     color: var(--color-primary-500);
 }
