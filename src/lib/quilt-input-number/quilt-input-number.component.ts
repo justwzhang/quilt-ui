@@ -43,7 +43,7 @@ export class QuiltInputNumber extends BaseControlAccessor {
 
     readonly $ariaInvalid = computed(() => {
         const formField = this.formField;
-        return formField !== null && formField.state().dirty() && formField.errors().length > 0;
+        return formField !== null && formField.errors().length > 0;
     });
 
     readonly wrapperClass = computed(() => {
@@ -56,7 +56,9 @@ export class QuiltInputNumber extends BaseControlAccessor {
 
     readonly hasValue = computed(() => {
         const value = this.modelValue();
-        return value !== undefined && value !== null && value !== '';
+        return typeof value === 'number'
+            ? Number.isFinite(value)
+            : value !== undefined && value !== null && value !== '';
     });
 
     readonly displayValue = computed(() => {
@@ -64,7 +66,7 @@ export class QuiltInputNumber extends BaseControlAccessor {
         if (editing !== undefined) return editing;
 
         const value = this.modelValue();
-        if (value === undefined || value === null || value === '') return '';
+        if (value === undefined || value === null || value === '' || !Number.isFinite(Number(value))) return '';
 
         const numberValue = Number(value);
         return Number.isFinite(numberValue) ? this.formatNumber(numberValue) : '';
@@ -83,14 +85,18 @@ export class QuiltInputNumber extends BaseControlAccessor {
 
     onFocus(): void {
         const value = this.modelValue();
-        this.editingValue.set(value === undefined || value === null ? '' : String(value));
+        this.editingValue.set(
+            value === undefined || value === null || !Number.isFinite(Number(value))
+                ? ''
+                : String(value)
+        );
     }
 
     onInput(event: Event): void {
         const raw = (event.target as HTMLInputElement).value;
         this.editingValue.set(raw);
         const parsed = this.parseNumber(raw);
-        const value = parsed === null ? undefined : this.normalizeValue(parsed);
+        const value = parsed === null ? Number.NaN : this.normalizeValue(parsed);
         this.modelValue.set(value);
         this.onModelChange(value);
         this.onModelTouched();
@@ -98,7 +104,7 @@ export class QuiltInputNumber extends BaseControlAccessor {
 
     onBlur(): void {
         const value = this.modelValue();
-        const normalized = typeof value === 'number' ? this.normalizeValue(value) : undefined;
+        const normalized = typeof value === 'number' ? this.normalizeValue(value) : value;
         this.editingValue.set(undefined);
         if (normalized !== value) {
             this.modelValue.set(normalized);
@@ -120,17 +126,18 @@ export class QuiltInputNumber extends BaseControlAccessor {
     }
 
     override writeControlValue(value: any, setModelValue: (value: any) => void): void {
-        if (value === undefined || value === null || value === '') {
-            setModelValue(undefined);
+        if (value === undefined || value === null || value === '' || value === false) {
+            setModelValue(Number.NaN);
             return;
         }
 
         const parsed = Number(value);
-        setModelValue(Number.isFinite(parsed) ? this.normalizeValue(parsed) : undefined);
+        setModelValue(Number.isFinite(parsed) ? this.normalizeValue(parsed) : Number.NaN);
     }
 
     private numberValue(): number {
-        const value = Number(this.modelValue());
+        const rawValue = this.modelValue();
+        const value = rawValue === null || rawValue === undefined ? 0 : Number(rawValue);
         return Number.isFinite(value) ? value : 0;
     }
 
@@ -144,6 +151,8 @@ export class QuiltInputNumber extends BaseControlAccessor {
 
     private normalizeValue(value: number): number {
         let normalized = this.mode() === 'integer' ? Math.trunc(value) : value;
+        if (this.formField !== null) return normalized;
+
         const min = this.min();
         const max = this.max();
 

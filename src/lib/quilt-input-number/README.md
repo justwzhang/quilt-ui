@@ -79,6 +79,7 @@ It also supports signal form fields:
 ```
 
 The component uses the signal form field for invalid state and inherited disabled/readonly behavior.
+The field remains bound when the input is cleared because empty values are represented by `NaN`.
 
 ## Input group
 
@@ -114,10 +115,12 @@ The component is designed to be a direct child of `q-input-group`:
 ## Behavior
 
 - The model stores a number.
+- Empty values are represented by `NaN` so signal-form field nodes remain stable.
 - The display uses `Intl.NumberFormat`.
 - Focus switches to an editable plain numeric string.
 - Blur restores locale formatting.
 - Integer mode truncates fractional input.
-- Bounds are applied to typed and button-adjusted values.
+- Component-level `min` and `max` inputs clamp typed and button-adjusted values when the component is not attached to a signal form.
+- Signal-form schema bounds are validation rules. They preserve invalid values so the form can report errors instead of silently clamping them.
 - The input and buttons are disabled when the control is disabled or readonly.
-- The component adds `q-invalid` for dirty signal-form fields with errors.
+- The component adds `q-invalid` whenever the signal-form field has errors.
