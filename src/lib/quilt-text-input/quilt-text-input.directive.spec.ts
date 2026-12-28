@@ -12,6 +12,7 @@ import { QuiltTextInput } from './quilt-text-input.directive';
       [readonly]="readonly()"
       [placeholder]="placeholder()"
       [maxlength]="maxlength()"
+      [pattern]="pattern()"
     />
   `,
 })
@@ -21,6 +22,7 @@ class TestHost {
   readonly readonly = signal(false);
   readonly placeholder = signal('Search');
   readonly maxlength = signal(12);
+  readonly pattern = signal<string | readonly RegExp[] | undefined>(undefined);
 }
 
 describe('QuiltTextInput', () => {
@@ -85,5 +87,13 @@ describe('QuiltTextInput', () => {
     const input = fixture.nativeElement.querySelector('input') as HTMLInputElement;
     expect(input.value).toBe('');
     expect(input.placeholder).toBe('');
+  });
+
+  it('converts signal-form regex patterns to a native pattern string', () => {
+    host.pattern.set([/^[a-z]+$/, /^[0-9]+$/]);
+    fixture.detectChanges();
+
+    const input = fixture.nativeElement.querySelector('input') as HTMLInputElement;
+    expect(input.pattern).toBe('(?:^[a-z]+$|^[0-9]+$)');
   });
 });

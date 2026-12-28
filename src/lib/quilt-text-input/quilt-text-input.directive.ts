@@ -17,7 +17,7 @@ import { BaseControlAccessor } from "../../shared/base-control-accessor";
         '[required]': 'required()',
         '[attr.maxlength]': 'maxlength()',
         '[attr.minlength]': 'minlength()',
-        '[pattern]': 'pattern()',
+        '[pattern]': 'patternAttribute()',
         '[autocomplete]': 'autocomplete()',
         '[spellcheck]': 'spellcheck()',
         '[attr.inputmode]': 'inputmode()',
@@ -43,7 +43,7 @@ export class QuiltTextInput extends BaseControlAccessor {
     readonly placeholder = input<string | undefined>();
     readonly maxlength = input<number | undefined>();
     readonly minlength = input<number | undefined>();
-    readonly pattern = input<string | undefined>();
+    readonly pattern = input<string | readonly RegExp[] | undefined>();
     readonly autocomplete = input<string | undefined>();
     readonly spellcheck = input<boolean | undefined>();
     readonly inputmode = input<string | undefined>();
@@ -56,6 +56,13 @@ export class QuiltTextInput extends BaseControlAccessor {
     readonly $ariaRequired = computed(() => this.required() === true);
     readonly $ariaReadonly = computed(() => this.readonly() === true);
     readonly $ariaDisabled = computed(() => this.$disabled());
+
+    readonly patternAttribute = computed(() => {
+        const pattern = this.pattern();
+        if (pattern === undefined) return '';
+        if (typeof pattern === 'string') return pattern;
+        return `(?:${pattern.map(regex => regex.source).join('|')})`;
+    });
 
     readonly class = computed(()=>{
         const disabledClass = this.$disabled() ? "q-disabled" : "";

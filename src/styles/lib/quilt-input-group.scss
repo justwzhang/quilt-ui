@@ -18,13 +18,15 @@
 
 .q-input-group > .q-inputtext,
 .q-input-group > .q-select-wrapper,
+.q-input-group > .q-input-number-wrapper,
 .q-input-group > .q-button-wrapper,
 .q-input-group > .q-input-group-extra {
     border-radius: 0;
 }
 
 .q-input-group > .q-inputtext,
-.q-input-group > .q-select-wrapper {
+.q-input-group > .q-select-wrapper,
+.q-input-group > .q-input-number-wrapper {
     flex: 1 1 auto;
     min-width: 0;
 }
@@ -35,7 +37,8 @@
 }
 
 .q-input-group > .q-button-wrapper > .q-button-button,
-.q-input-group > .q-select-wrapper > .q-select-trigger {
+.q-input-group > .q-select-wrapper > .q-select-trigger,
+.q-input-group > .q-input-number-wrapper > .q-input-number-input {
     border-radius: 0;
     margin: 0;
 }
@@ -47,14 +50,16 @@
 
 .q-input-group > :first-child,
 .q-input-group > :first-child > .q-button-button,
-.q-input-group > :first-child > .q-select-trigger {
+.q-input-group > :first-child > .q-select-trigger,
+.q-input-group > :first-child > .q-input-number-input {
     border-start-start-radius: var(--border-radius-md);
     border-end-start-radius: var(--border-radius-md);
 }
 
 .q-input-group > :last-child,
 .q-input-group > :last-child > .q-button-button,
-.q-input-group > :last-child > .q-select-trigger {
+.q-input-group > :last-child > .q-select-trigger,
+.q-input-group > :last-child > .q-input-number-input {
     border-start-end-radius: var(--border-radius-md);
     border-end-end-radius: var(--border-radius-md);
 }
