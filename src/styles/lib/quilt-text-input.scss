@@ -8,7 +8,7 @@
     padding: var(--default-padding-tb) var(--default-padding-lr);
     width: var(--default-form-width);
     border-radius: var(--border-radius-md);
-
+    min-height: var(--default-form-min-height); 
     &:hover {
         border-color: var(--color-gray-400);
         outline: none;

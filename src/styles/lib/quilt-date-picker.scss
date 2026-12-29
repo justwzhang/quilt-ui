@@ -1,0 +1,199 @@
+@use '../../styles/variables/quilt-colors.scss';
+@use '../../styles/variables/quilt-variables.scss';
+
+.q-date-picker-wrapper {
+    --q-date-picker-radius: var(--border-radius-md);
+    display: inline-flex;
+    position: relative;
+    width: 280px;
+    min-height: var(--default-form-min-height);
+    &.rounded-none {
+        --q-date-picker-radius: 0;
+    }
+}
+
+.q-date-picker-trigger {
+    display: inline-flex;
+    align-items: center;
+    flex: 1 1 auto;
+    padding: var(--default-padding-tb) var(--default-padding-lr);
+    border: 1px solid var(--color-gray-300);
+    border-radius: var(--q-date-picker-radius);
+    cursor: pointer;
+
+    &:hover {
+        border-color: var(--color-gray-400);
+    }
+
+    &:focus {
+        border-color: var(--color-primary-400);
+        outline: none;
+    }
+
+    &:disabled {
+        cursor: default;
+        opacity: 50%;
+        &:hover {
+            border-color: var(--color-gray-300);
+        }
+    }
+}
+
+.q-date-picker-wrapper.q-invalid .q-date-picker-trigger {
+    border-color: var(--color-red-400);
+}
+
+.q-date-picker-value {
+    flex: 1 1 auto;
+    text-align: left;
+}
+
+.q-date-picker-dropdown {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 100%;
+    text-align: center;
+}
+
+.q-date-picker-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--default-padding-tb) var(--default-padding-lr);
+    gap: 4px;
+}
+
+.q-date-picker-arrow {
+    font-size: 1.2rem;
+    line-height: 1;
+}
+
+.q-date-picker-month-btn,
+.q-date-picker-year-btn {
+    flex: 1 1 auto;
+}
+
+.q-date-picker-bottom {
+    padding: var(--default-padding-tb) var(--default-padding-lr);
+}
+
+.q-date-picker-calendar {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+
+    .day-name {
+        font-weight: 500;
+        text-align: center;
+        padding: 4px;
+    }
+
+    td {
+        text-align: center;
+        padding: 2px;
+    }
+}
+
+.q-date-picker-day {
+    width: 100%;
+    min-height: 28px;
+    font-size: 0.85rem;
+
+    .q-button-button {
+        padding: 2px 4px;
+    }
+}
+
+.q-date-picker-month-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+}
+
+.q-date-picker-month-option {
+    width: 100%;
+    min-height: 32px;
+    font-size: 0.85rem;
+}
+
+.q-date-picker-range {
+    flex: 1 1 auto;
+    font-weight: 500;
+}
+
+.q-date-picker-year-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+
+    td {
+        text-align: center;
+        padding: 2px;
+    }
+}
+
+.q-date-picker-year-option {
+    width: 100%;
+    min-height: 32px;
+    font-size: 0.85rem;
+}
+
+/* ── option buttons: transparent at rest, primary when selected ── */
+.q-date-picker-day .q-button-button,
+.q-date-picker-month-option .q-button-button,
+.q-date-picker-year-option .q-button-button {
+    background: transparent;
+    border-color: transparent;
+    color: var(--color-gray-500);
+
+    &:hover {
+        background: var(--color-gray-200);
+    }
+}
+
+.q-date-picker-day.q-selected .q-button-button,
+.q-date-picker-month-option.q-selected .q-button-button,
+.q-date-picker-year-option.q-selected .q-button-button {
+    background: var(--color-primary-500);
+    border-color: var(--color-primary-500);
+    color: white;
+
+    &:hover {
+        background: var(--color-primary-600);
+    }
+}
+
+/* ── disabled (prev/next month) days: grayed out ── */
+.q-date-picker-day .q-button-button.disabled {
+    color: var(--color-gray-400);
+    background: transparent;
+    border-color: transparent;
+
+    &:hover {
+        background: transparent;
+    }
+}
+
+.q-date-picker-clear {
+    width: 20px;
+    height: 20px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    color: var(--color-gray-500);
+
+    &:hover {
+        color: var(--color-gray-700);
+    }
+}
+
+.q-date-picker-clear-icon {
+    font-size: 0.8rem;
+    line-height: 1;
+}
+
+.q-date-picker-icon {
+    width: 20px;
+    height: 20px;
+}

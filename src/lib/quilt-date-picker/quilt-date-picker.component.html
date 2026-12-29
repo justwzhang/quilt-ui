@@ -1,0 +1,127 @@
+<button type="button" class="q-date-picker-trigger" (click)="toggle()" [disabled]="$disabled()">
+    <span class="q-date-picker-value">
+        {{ displayValue() }}
+    </span>
+    @if (showClear() && hasSelection()) {
+        <button type="button" class="q-date-picker-clear" (click)="clear()" aria-label="Clear selection">
+            <span class="q-date-picker-clear-icon">✕</span>
+        </button>
+    }
+    <span class="q-date-picker-icon"></span>
+</button>
+<q-overlay [visible]="open()" (visibleChange)="open.set($event)" [mode]="'overlay'" [options]="{ style: { width: '280px' } }">
+    <div class="q-date-picker-dropdown">
+        @if (view() === 'date') {
+            <div class="q-date-picker-top">
+                <q-button severity="slate" [rounded]="true" (click)="prevMonth()" aria-label="Previous month">
+                    <span class="q-date-picker-arrow">‹</span>
+                </q-button>
+                <q-button severity="slate" [rounded]="true" (click)="switchToMonth()" class="q-date-picker-month-btn">
+                    {{ monthName() }}
+                </q-button>
+                <q-button severity="slate" [rounded]="true" (click)="switchToYear()" class="q-date-picker-year-btn">
+                    {{ displayYear() }}
+                </q-button>
+                <q-button severity="slate" [rounded]="true" (click)="nextMonth()" aria-label="Next month">
+                    <span class="q-date-picker-arrow">›</span>
+                </q-button>
+            </div>
+            <hr class="hr" />
+            <div class="q-date-picker-bottom">
+                <table class="q-date-picker-calendar">
+                    <tr>
+                        <td class="day-name">Su</td>
+                        <td class="day-name">Mo</td>
+                        <td class="day-name">Tu</td>
+                        <td class="day-name">We</td>
+                        <td class="day-name">Th</td>
+                        <td class="day-name">Fr</td>
+                        <td class="day-name">Sa</td>
+                    </tr>
+                    @for (row of calendarRows(); track $index) {
+                        <tr>
+                            @for (cell of row; track $index) {
+                                <td>
+                                    <q-button
+                                        severity="slate"
+                                        [rounded]="true"
+                                        [disabled]="!cell.inCurrentMonth"
+                                        (click)="cell.inCurrentMonth ? selectDay(cell.day) : null"
+                                        class="q-date-picker-day"
+                                        [class]="selectedDay() === cell.day ? 'q-selected' : ''"
+                                    >
+                                        {{ cell.day }}
+                                    </q-button>
+                                </td>
+                            }
+                        </tr>
+                    }
+                </table>
+            </div>
+        }
+        @if (view() === 'month') {
+            <div class="q-date-picker-top">
+                <q-button severity="slate" [rounded]="true" (click)="prevYear()" aria-label="Previous year">
+                    <span class="q-date-picker-arrow">‹</span>
+                </q-button>
+                <q-button severity="slate" [rounded]="true" class="q-date-picker-year-btn">
+                    {{ displayYear() }}
+                </q-button>
+                <q-button severity="slate" [rounded]="true" (click)="nextYear()" aria-label="Next year">
+                    <span class="q-date-picker-arrow">›</span>
+                </q-button>
+            </div>
+            <hr class="hr" />
+            <div class="q-date-picker-bottom">
+                <div class="q-date-picker-month-grid">
+                    @for (name of monthNames(); track $index) {
+                        <q-button
+                            severity="slate"
+                            [rounded]="true"
+                            (click)="selectMonth($index)"
+                            class="q-date-picker-month-option"
+                            [class]="isSelectedMonth() && $index === displayMonth() ? 'q-selected' : ''"
+                        >
+                            {{ name }}
+                        </q-button>
+                    }
+                </div>
+            </div>
+        }
+        @if (view() === 'year') {
+            <div class="q-date-picker-top">
+                <q-button severity="slate" [rounded]="true" (click)="prevRange()" aria-label="Previous range">
+                    <span class="q-date-picker-arrow">‹</span>
+                </q-button>
+                <span class="q-date-picker-range">
+                    {{ yearRangeStart() }} – {{ yearRangeStart() + 9 }}
+                </span>
+                <q-button severity="slate" [rounded]="true" (click)="nextRange()" aria-label="Next range">
+                    <span class="q-date-picker-arrow">›</span>
+                </q-button>
+            </div>
+            <hr class="hr" />
+            <div class="q-date-picker-bottom">
+                <table class="q-date-picker-year-table">
+                    @for (row of yearRangeRows(); track $index) {
+                        <tr>
+                            @for (year of row; track year) {
+                                <td>
+                                    <q-button
+                                        severity="slate"
+                                        [rounded]="true"
+                                        (click)="selectYear(year)"
+                                        class="q-date-picker-year-option"
+                                        [class]="isSelectedYear() && year === displayYear() ? 'q-selected' : ''"
+                                    >
+                                        {{ year }}
+                                    </q-button>
+                                </td>
+                            }
+                        </tr>
+                    }
+                </table>
+            </div>
+        }
+    </div>
+</q-overlay>

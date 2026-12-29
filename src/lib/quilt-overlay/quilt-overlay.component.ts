@@ -41,7 +41,7 @@ export class QuiltOverlay {
     private $mode = computed(() => this.mode() ?? this.options()?.mode);
     private $listener = computed(() => this.listener() ?? this.options()?.listener);
     private $autoZIndex = computed(() => this.autoZIndex() ?? this.options()?.autoZIndex ?? true);
-    private $baseZIndex = computed(() => this.baseZIndex() ?? this.options()?.baseZIndex ?? 0);
+    private $baseZIndex = computed(() => this.baseZIndex() ?? this.options()?.baseZIndex ?? 10);
     private $hideOnEscape = computed(() => this.hideOnEscape() ?? this.options()?.hideOnEscape ?? true);
     private $responsive = computed(() => this.responsive() ?? this.options()?.responsive);
     private $target = computed(() => this.target() ?? this.options()?.target);

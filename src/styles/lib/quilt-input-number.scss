@@ -7,7 +7,7 @@
     position: relative;
     align-items: stretch;
     width: var(--default-form-width);
-
+    min-height: var(--default-form-min-height); 
     &.rounded-none {
         --q-input-number-radius: 0;
     }
@@ -30,7 +30,6 @@
     position: absolute;
     inset-block: 1px;
     inset-inline-end: 1px;
-    z-index: 1;
 }
 
 .q-input-number-button {

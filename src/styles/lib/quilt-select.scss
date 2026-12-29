@@ -6,7 +6,7 @@
     display: inline-flex;
     position: relative;
     width: var(--default-form-width);
-
+    min-height: var(--default-form-min-height);
     &.rounded-none {
         --q-select-radius: 0;
     }

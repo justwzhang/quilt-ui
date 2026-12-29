@@ -12,3 +12,5 @@ export * from './lib/quilt-input-number/quilt-input-number.types';
 export * from './lib/quilt-float-label/quilt-float-label.component';
 export * from './lib/quilt-float-label/quilt-float-label.types';
 export * from './shared/quilt-overlay-service';
+export * from './lib/quilt-date-picker/quilt-date-picker.component';
+export * from './lib/quilt-date-picker/quilt-date-picker.types';
